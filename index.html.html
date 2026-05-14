@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESTIN — Classement 3CS AI & Data Science 2025/2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,800;1,400;1,500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black:  #080808;
+      --red:    #c8102e;
+      --gold:   #b8960c;
+      --gold2:  #d4af37;
+      --cream:  #f4efe5;
+      --tan:    #e6d9c2;
+      --gray:   #6a6a6a;
+      --lgray:  #ccc8bf;
+      --white:  #faf8f3;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--cream); color: var(--black); font-family: 'EB Garamond', Georgia, serif; }
+
+    /* ══ MASTHEAD ══ */
+    .masthead { background: var(--black); }
+
+    .mast-ticker {
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 44px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ticker-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .ticker-dot { color: rgba(255,255,255,.4); margin: 0 10px; }
+
+    .mast-center {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 30px 44px 24px;
+      gap: 24px;
+    }
+
+    .mast-left {
+      text-align: left;
+    }
+    .mast-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-weight: 400;
+      font-style: italic;
+      color: #666;
+      letter-spacing: 2px;
+    }
+    .mast-inst {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--lgray);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .mast-big {
+      text-align: center;
+    }
+    .mast-top-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-weight: 400;
+      font-style: italic;
+      color: #555;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .mast-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 12vw, 130px);
+      font-weight: 700;
+      color: #fff;
+      line-height: .88;
+      letter-spacing: -4px;
+    }
+    .mast-number span { color: var(--red); }
+    .mast-sub-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--lgray);
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    .mast-right {
+      text-align: right;
+    }
+    .mast-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 300;
+      color: #333;
+      line-height: 1;
+    }
+    .mast-sem {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .mast-rule { border: none; border-top: 1px solid #1e1e1e; margin: 0 44px; }
+
+    .mast-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      padding: 14px 44px 22px;
+      flex-wrap: wrap;
+    }
+    .mast-stat { text-align: center; }
+    .mast-stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+    .mast-stat-l {
+      font-family: 'EB Garamond', serif;
+      font-size: 10px;
+      color: #555;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+    .mast-vsep { width: 1px; background: #222; }
+
+    /* ══ SPECIALTY BANNER ══ */
+    .spec-banner {
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 13px 44px;
+    }
+    .spec-icon {
+      font-size: 18px;
+      color: rgba(255,255,255,.7);
+    }
+    .spec-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* ══ WRAP ══ */
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 22px 70px; }
+
+    /* ══ SECTION DIVIDER ══ */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 38px 0 18px;
+    }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--gold); }
+    .divider span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* ══ PODIUM ══ */
+    .podium {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .pod {
+      background: var(--white);
+      border-top: 5px solid var(--lgray);
+      padding: 30px 18px 24px;
+      text-align: center;
+      box-shadow: 0 3px 20px rgba(0,0,0,.08);
+      position: relative;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .pod:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,.13); }
+
+    .pod.p1 { border-top-color: var(--gold2); background: linear-gradient(160deg,#fffef7 0%,var(--white) 60%); }
+    .pod.p2 { border-top-color: #9e9e9e; }
+    .pod.p3 { border-top-color: #a86832; }
+
+    .pod-rank-wrap {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .pod-rank-tag {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      display: block;
+      white-space: nowrap;
+    }
+    .p1 .pod-rank-tag { background: var(--gold); color: #fff; }
+
+    .pod-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin: 16px 0 14px;
+    }
+    .p1 .pod-circle { background: var(--gold2); }
+    .p2 .pod-circle { background: #9e9e9e; }
+    .p3 .pod-circle { background: #a86832; }
+
+    .pod-last {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(15px, 2.4vw, 21px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      line-height: 1.1;
+    }
+    .pod-first {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+    .pod-score-box {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      padding: 7px 22px;
+    }
+    .p1 .pod-score-box { background: var(--gold); }
+    .pod-score-sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 7px;
+      font-family: 'EB Garamond', serif;
+    }
+
+    /* ══ TABLE ══ */
+    .rank-table { width: 100%; border-collapse: collapse; background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,.07); }
+
+    .rank-table thead tr { background: var(--black); }
+    .rank-table thead th {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--lgray);
+      padding: 14px 22px;
+      text-align: left;
+    }
+    .rank-table thead th.r { text-align: right; }
+
+    .rank-table tbody tr {
+      border-bottom: 1px solid var(--tan);
+      transition: background .15s;
+    }
+    .rank-table tbody tr:hover { background: #fdf7ec; }
+    .rank-table tbody tr:last-child { border-bottom: none; }
+
+    /* gold accent on top 3 rows */
+    .rank-table tbody tr:nth-child(1) { border-left: 3px solid var(--gold2); }
+    .rank-table tbody tr:nth-child(2) { border-left: 3px solid #9e9e9e; }
+    .rank-table tbody tr:nth-child(3) { border-left: 3px solid #a86832; }
+
+    .td-n {
+      padding: 16px 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--lgray);
+      width: 68px;
+    }
+    .rank-table tbody tr:nth-child(-n+3) .td-n { color: var(--gold); }
+
+    .td-info { padding: 16px 14px; }
+    .td-last {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .td-first {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .td-score {
+      padding: 16px 22px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .td-bar-cell { padding: 16px 22px 16px 0; width: 160px; }
+    .bar-bg { background: var(--tan); height: 4px; border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--red); border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+    /* score chips on high scores */
+    .score-chip {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 1px 7px;
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+
+    /* ══ FOOTER ══ */
+    .footer { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--lgray); text-align: center; }
+    .footer p {
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+    .footer strong { font-style: normal; color: var(--black); }
+    .footer-estin {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    @media (max-width: 600px) {
+      .podium { grid-template-columns: 1fr; }
+      .mast-center { grid-template-columns: 1fr; text-align: center; }
+      .mast-left, .mast-right { text-align: center; }
+      .td-bar-cell { display: none; }
+      .mast-bottom { gap: 28px; }
+      .mast-vsep { display: none; }
+      .mast-ticker, .mast-rule, .mast-bottom { padding-left: 16px; padding-right: 16px; }
+      .mast-center { padding: 24px 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ MASTHEAD ══ -->
+<header class="masthead">
+  <div class="mast-ticker">
+    <span class="ticker-tag">ESTIN · Béjaïa</span>
+    <span class="ticker-tag">
+      Classement Officiel
+      <span class="ticker-dot">·</span>
+      Semestre 1
+      <span class="ticker-dot">·</span>
+      2025/2026
+    </span>
+    <span class="ticker-tag">3ème Cycle Supérieur</span>
+  </div>
+
+  <div class="mast-center">
+    <div class="mast-left">
+      <div class="mast-line">Promotion</div>
+      <div class="mast-inst">3CS · ESTIN</div>
+    </div>
+    <div class="mast-big">
+      <div class="mast-top-label">Classement</div>
+      <div class="mast-number">TOP<span>88</span></div>
+      <div class="mast-sub-title">Semestre 1 — Résultats Officiels</div>
+    </div>
+    <div class="mast-right">
+      <div class="mast-year">2025<br/>2026</div>
+      <div class="mast-sem">S1</div>
+    </div>
+  </div>
+
+  <hr class="mast-rule"/>
+
+  <div class="mast-bottom">
+    <div class="mast-stat">
+      <span class="mast-stat-n">88</span>
+      <span class="mast-stat-l">Étudiants</span>
+    </div>
+    <div class="mast-vsep"></div>
+    <div class="mast-stat">
+      <span class="mast-stat-n">17,74</span>
+      <span class="mast-stat-l">Meilleure Moy.</span>
+    </div>
+    <div class="mast-vsep"></div>
+    <div class="mast-stat">
+      <span class="mast-stat-n">10</span>
+      <span class="mast-stat-l">Affichés</span>
+    </div>
+    <div class="mast-vsep"></div>
+    <div class="mast-stat">
+      <span class="mast-stat-n">15,99</span>
+      <span class="mast-stat-l">10ème Place</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ SPECIALTY BANNER ══ -->
+<div class="spec-banner">
+  <span class="spec-icon">⬡</span>
+  <span class="spec-text">AI &amp; Data Science</span>
+  <span class="spec-icon">⬡</span>
+</div>
+
+<!-- ══ CONTENT ══ -->
+<div class="wrap">
+
+  <div class="divider"><span>Le Podium d'Excellence</span></div>
+
+  <div class="podium">
+
+    <!-- 2nd -->
+    <div class="pod p2">
+      <div class="pod-rank-wrap"><span class="pod-rank-tag">2ème Place</span></div>
+      <div class="pod-circle">2</div>
+      <div class="pod-last">Lamiri</div>
+      <div class="pod-first">Aya</div>
+      <div class="pod-score-box">17,62</div>
+      <div class="pod-score-sub">Moyenne / 20</div>
+    </div>
+
+    <!-- 1st -->
+    <div class="pod p1">
+      <div class="pod-rank-wrap"><span class="pod-rank-tag">1ère Place</span></div>
+      <div class="pod-circle">1</div>
+      <div class="pod-last">Ouaddane</div>
+      <div class="pod-first">Mohamed</div>
+      <div class="pod-score-box">17,74</div>
+      <div class="pod-score-sub">Moyenne / 20</div>
+    </div>
+
+    <!-- 3rd -->
+    <div class="pod p3">
+      <div class="pod-rank-wrap"><span class="pod-rank-tag">3ème Place</span></div>
+      <div class="pod-circle">3</div>
+      <div class="pod-last">Sadok</div>
+      <div class="pod-first">Feriel</div>
+      <div class="pod-score-box">16,92</div>
+      <div class="pod-score-sub">Moyenne / 20</div>
+    </div>
+
+  </div>
+
+  <div class="divider"><span>Classement Complet — Top 10</span></div>
+
+  <table class="rank-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Étudiant(e)</th>
+        <th class="r">Moyenne</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="footer">
+    <p>
+      Classement établi sur la base des moyennes du <strong>Semestre 1 — Année Académique 2025/2026</strong>.<br/>
+      Promotion 3CS · Spécialité <strong>AI &amp; Data Science</strong> · Effectif total : <strong>88 étudiants</strong>.
+    </p>
+    <div class="footer-estin">ESTIN — École Supérieure en Sciences et Technologies de l'Informatique et du Numérique</div>
+  </div>
+
+</div>
+
+<script>
+const students = [
+  { rank:1,  last:"OUADDANE", first:"Mohamed",        score:17.74 },
+  { rank:2,  last:"LAMIRI",   first:"Aya",             score:17.62 },
+  { rank:3,  last:"SADOK",    first:"Feriel",          score:16.92 },
+  { rank:4,  last:"AMEUR",    first:"Amel",            score:16.56 },
+  { rank:5,  last:"FALOUZ",   first:"Dihia",           score:16.49 },
+  { rank:6,  last:"DJOUZI",   first:"Nour El Houda",   score:16.23 },
+  { rank:7,  last:"GANOUN",   first:"Dihia",           score:16.19 },
+  { rank:8,  last:"DENOUB",   first:"Aymen",           score:16.12 },
+  { rank:9,  last:"DOUAIBIA", first:"Aida",            score:16.00 },
+  { rank:10, last:"BRIHI",    first:"Ilyes Imad",      score:15.99 },
+];
+
+const MAX = 17.74, BASE = 14;
+const tbody = document.getElementById('tbody');
+
+students.forEach(s => {
+  const pct = Math.round(((s.score - BASE) / (MAX - BASE)) * 100);
+  const sc  = s.score.toFixed(2).replace('.', ',');
+  const chip = s.score >= 17 ? '<span class="score-chip">Excellence</span>' : '';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="td-n">${s.rank}</td>
+    <td class="td-info">
+      <div class="td-last">${s.last}</div>
+      <div class="td-first">${s.first}</div>
+    </td>
+    <td class="td-score">${sc}${chip}</td>
+    <td class="td-bar-cell">
+      <div class="bar-bg"><div class="bar-fill" data-pct="${pct}"></div></div>
+    </td>`;
+  tbody.appendChild(tr);
+});
+
+requestAnimationFrame(() => {
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 400);
+});
+</script>
+
+</body>
+</html>
